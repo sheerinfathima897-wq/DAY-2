@@ -19,57 +19,11 @@ except Exception:
 if not api_key:
     st.error("Gemini API key is not configured.")
     st.stop()
-@st.cache_resource
-def build_agent(key):
-    llm = ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash-lite",
-        google_api_key=key,
-        temperature=0
-    )
- 
-    job_df = pd.read_csv("jobs.csv")
- 
-    @tool
-    def analyze_resume(resume: str) -> str:
-        """Analyze resume text and identify education, skills, projects and experience."""
-        prompt = f"""
-        Analyze the resume. Return:
-        - Education
-        - Technical skills
-        - Programming languages
-        - Projects
-        - Experience level
-        Do not assume information that is not present.
-        Resume:
-        {resume}
-        """
-        return llm.invoke(prompt).content
-import os
-import streamlit as st
-import pandas as pd
-from pypdf import PdfReader
-from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain.agents import create_agent
-from langchain_core.tools import tool
- 
-st.set_page_config(page_title="CareerMate AI", page_icon="💼", layout="wide")
-st.title("💼 CareerMate AI")
-st.write("Your AI-powered job search and career preparation assistant.")
- 
-# Read the key from Streamlit Secrets (cloud) or environment (local).
-try:
-    api_key = st.secrets["GOOGLE_API_KEY"]
-except Exception:
-    api_key = os.getenv("GOOGLE_API_KEY")
- 
-if not api_key:
-    st.error("Gemini API key is not configured.")
-    st.stop()
  
 @st.cache_resource
 def build_agent(key):
     llm = ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash-lite",
+        model="gemini-3.5-flash-lite",          
         google_api_key=key,
         temperature=0
     )
@@ -256,3 +210,4 @@ st.divider()
 st.caption(
     "CareerMate AI is an educational prototype. Sample jobs are not verified vacancies."
 )
+
